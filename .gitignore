@@ -1,0 +1,26 @@
+# Foundry
+out/
+cache/
+broadcast/
+.foundry/
+
+# Environment / secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local Anvil data
+.local/

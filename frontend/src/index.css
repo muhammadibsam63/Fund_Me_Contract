@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 255 255 255;
+    --surface: 255 255 255;
+    --subtle: 240 247 255;
+    --border: 226 232 240;
+    --text: 23 37 84;
+    --muted: 100 116 139;
+    --primary: 37 99 235;
+    --primary-hover: 29 78 216;
+    --primary-soft: 219 234 254;
+    --on-primary: 255 255 255;
+    --success: 5 150 105;
+    --success-soft: 236 253 245;
+    --danger: 220 38 38;
+    --danger-soft: 254 242 242;
+    --warning: 180 83 9;
+    --warning-soft: 255 251 235;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 11 18 32;
+    --surface: 17 28 48;
+    --subtle: 14 24 41;
+    --border: 37 53 80;
+    --text: 248 250 252;
+    --muted: 148 163 184;
+    --primary: 96 165 250;
+    --primary-hover: 147 197 253;
+    --primary-soft: 23 42 70;
+    --on-primary: 11 18 32;
+    --success: 52 211 153;
+    --success-soft: 12 40 34;
+    --danger: 248 113 113;
+    --danger-soft: 45 20 25;
+    --warning: 251 191 36;
+    --warning-soft: 42 33 12;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background-color: rgb(var(--primary) / 0.18);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(var(--primary) / 0.35);
+    border-radius: 0.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-text;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-on-primary shadow-sm hover:bg-primary-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border bg-surface text-text hover:bg-subtle;
+  }
+
+  .btn-ghost {
+    @apply btn text-muted hover:bg-subtle hover:text-text;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-muted/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-subtle px-2.5 py-1 text-xs font-medium text-muted;
+  }
+
+  .stat-value {
+    @apply font-sans text-2xl font-bold tracking-tight text-text tabular-nums sm:text-3xl;
+  }
+
+  .table-head {
+    @apply text-left text-[11px] font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .table-row {
+    @apply border-t border-border/80 transition-colors hover:bg-subtle/60;
+  }
+
+  .mono {
+    @apply font-mono text-[13px] tracking-tight;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--border) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--border) / 0.55) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-md bg-border/70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
