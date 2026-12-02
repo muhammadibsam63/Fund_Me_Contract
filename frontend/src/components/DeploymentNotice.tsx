@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Rocket, Terminal } from 'lucide-react';
 import { Alert } from './Alert';
 
@@ -21,6 +22,11 @@ export function DeploymentNotice({ detail }: { detail?: string | null }) {
           {detail && <p className="mt-2 break-words rounded-lg bg-subtle px-3 py-2 font-mono text-[12px] text-muted">{detail}</p>}
         </div>
       </div>
+
+      <Link to="/deploy" className="btn-primary mt-6 w-full sm:w-auto">
+        <Rocket className="h-4 w-4" aria-hidden="true" />
+        Deploy with your wallet
+      </Link>
 
       <div className="mt-6 rounded-xl border border-border bg-subtle/60 p-4">
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">

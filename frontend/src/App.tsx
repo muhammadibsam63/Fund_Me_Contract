@@ -6,6 +6,7 @@ import { Fund } from './pages/Fund';
 import { Contributors } from './pages/Contributors';
 import { Owner } from './pages/Owner';
 import { ContractInfo } from './pages/ContractInfo';
+import { Deploy } from './pages/Deploy';
 import { NotFound } from './pages/NotFound';
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="contributors" element={<Contributors />} />
           <Route path="owner" element={<Owner />} />
           <Route path="contract" element={<ContractInfo />} />
+          <Route path="deploy" element={<Deploy />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -5,8 +5,46 @@
 
 const rawAddress = (import.meta.env.VITE_CONTRACT_ADDRESS ?? '').trim();
 
-export const CONTRACT_ADDRESS = rawAddress;
-export const IS_CONTRACT_CONFIGURED = /^0x[0-9a-fA-F]{40}$/.test(rawAddress);
+const STORAGE_KEY = 'fundflow:contract-address';
+
+function readStoredAddress(): string {
+  try {
+    return (window.localStorage.getItem(STORAGE_KEY) ?? '').trim();
+  } catch {
+    return '';
+  }
+}
+
+/** Env value wins; otherwise an address deployed from this browser is used. */
+const resolvedAddress = /^0x[0-9a-fA-F]{40}$/.test(rawAddress) ? rawAddress : readStoredAddress();
+
+export const CONTRACT_ADDRESS = resolvedAddress;
+export const IS_CONTRACT_CONFIGURED = /^0x[0-9a-fA-F]{40}$/.test(resolvedAddress);
+export const CONTRACT_SOURCE: 'env' | 'local' | 'none' = rawAddress
+  ? 'env'
+  : resolvedAddress
+    ? 'local'
+    : 'none';
+
+/** Remember a contract deployed from this browser (public address only). */
+export function saveLocalContractAddress(address: string): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, address);
+  } catch {
+    /* private mode — the address still works for this page load */
+  }
+}
+
+export function clearLocalContractAddress(): void {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Chainlink ETH/USD aggregator on Sepolia — the constructor argument. */
+export const SEPOLIA_ETH_USD_FEED = '0x694AA1769357215DE4FAC081bf1f309aDC325306';
 
 const DEFAULT_CHAIN_ID = 11155111; // Sepolia
 const parsedChainId = Number.parseInt(import.meta.env.VITE_CHAIN_ID ?? '', 10);
